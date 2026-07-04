@@ -7,12 +7,12 @@ import { SellBalls } from "./pages/SellBalls";
 import { NameProvider } from "./contexts/NameContext";
 import { ChoreProvider } from "./contexts/ChoreContext";
 import { Achievements } from "./pages/Achievements";
-// import { Footer } from "./components/Footer";
 import { Games } from "./pages/Games";
 import { Formation } from "./pages/Formation";
+import { Home } from "./pages/Home";
 
 export const App = ({ toggleTheme }) => {
-  const [activeSection, setActiveSection] = useState("chores");
+  const [activeSection, setActiveSection] = useState("home");
 
   return (
     <>
@@ -34,15 +34,15 @@ export const App = ({ toggleTheme }) => {
         <Games />
       ) : activeSection === "formation" ? (
         <NameProvider>
-          {" "}
           <Formation />
         </NameProvider>
-      ) : (
+      ) : activeSection === "chores" ? (
         <ChoreProvider>
           <Chores />
         </ChoreProvider>
+      ) : (
+        <Home setActiveSection={setActiveSection} />
       )}
-      {/* <Footer /> */}
     </>
   );
 };

@@ -1,41 +1,40 @@
-import { GiSoccerBall } from "react-icons/gi";
-import { BsCardChecklist } from "react-icons/bs";
-import { BsPeopleFill } from "react-icons/bs";
-import { GiSoccerKick } from "react-icons/gi";
-import { BiSolidJoystick } from "react-icons/bi";
+import { GiSoccerBall, GiSoccerKick } from "react-icons/gi";
+import { BsPeopleFill, BsBriefcaseFill } from "react-icons/bs";
 import { FaTrophy } from "react-icons/fa";
-import { Button } from "../fragments/Button";
-import { StyledNav } from "../styles/styledNav";
-import { GiSoccerField } from "react-icons/gi";
 import { TbSoccerField } from "react-icons/tb";
+import { HiMenu } from "react-icons/hi";
+import { StyledNav } from "../styles/styledNav";
 
-export const Nav = ({ setActiveSection }) => {
+export const Nav = ({ activeSection, setActiveSection }) => {
   const handleButtonClick = (section) => {
     setActiveSection(section);
   };
 
+  const items = [
+    { key: "home", label: "MENU", icon: <HiMenu />, menu: true },
+    { key: "people", label: "TIME", icon: <BsPeopleFill /> },
+    { key: "formation", label: "TÁTICAS", icon: <GiSoccerKick /> },
+    { key: "chores", label: "ITENS", icon: <BsBriefcaseFill /> },
+    { key: "achievements", label: "CAMPEONATOS", icon: <FaTrophy /> },
+    { key: "games", label: "JOGOS", icon: <GiSoccerBall /> },
+  ];
+
   return (
-    <>
-      <StyledNav>
-        <Button onClick={() => handleButtonClick("chores")}>
-          <BsCardChecklist />
-        </Button>
-        <Button onClick={() => handleButtonClick("people")}>
-          <GiSoccerKick />
-        </Button>
-        <Button onClick={() => handleButtonClick("formation")}>
-          <TbSoccerField />
-        </Button>
-        <Button onClick={() => handleButtonClick("sellballs")}>
-          <GiSoccerBall />
-        </Button>
-        <Button onClick={() => handleButtonClick("achievements")}>
-          <FaTrophy />
-        </Button>
-        <Button onClick={() => handleButtonClick("games")}>
-          <BiSolidJoystick />
-        </Button>
-      </StyledNav>
-    </>
+    <StyledNav>
+      {items.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          className={`${activeSection === item.key ? "active" : ""} ${
+            item.menu ? "menu" : ""
+          }`}
+          onClick={() => handleButtonClick(item.key)}
+          aria-label={item.label}
+        >
+          <span className="icon">{item.icon}</span>
+          <span className="label">{item.label}</span>
+        </button>
+      ))}
+    </StyledNav>
   );
 };

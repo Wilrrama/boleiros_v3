@@ -2,47 +2,60 @@ import { styled } from "styled-components";
 
 export const StyledHeader = styled.header`
   display: flex;
-  /* gap: 5px; */
-  width: 100%;
-  justify-content: space-around;
+  flex-direction: column;
   align-items: center;
-  padding: 2px;
-  background-color: ${(props) => props.theme.colors.primary};
+  gap: 14px;
+  width: 100%;
+  padding: 16px 12px 18px;
+  background: linear-gradient(
+    180deg,
+    ${(props) => props.theme.colors.headerBlueLight} 0%,
+    ${(props) => props.theme.colors.headerBlue} 60%,
+    ${(props) => props.theme.colors.navy} 100%
+  );
+  border-bottom: 3px solid ${(props) => props.theme.colors.lime};
 
-  img {
-    width: 80px;
-    height: 80px;
-    margin: 3px;
-  }
-
-  div {
+  .brand {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    h1 {
-      font-size: 8px;
-      align-self: center;
-      display: flex;
-      align-items: center;
-      color: white;
+    gap: 4px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .word {
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .num {
+      color: ${(props) => props.theme.colors.lime};
+      font-size: 40px;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .ball {
+      color: #ffffff;
+      font-size: 32px;
+      margin-left: 2px;
     }
   }
 
-  section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    h2 {
-      color: white;
-      font-size: 8px;
-      font-weight: 500;
-    }
-    p {
-      color: white;
-      font-size: 10px;
-      font-weight: 500;
-    }
+  .tagline {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
   }
 `;

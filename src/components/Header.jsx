@@ -1,52 +1,18 @@
-import logo from "../assets/images/liga.png";
-import Switch from "react-switch";
+import { GiSoccerBall } from "react-icons/gi";
 import { StyledHeader } from "../styles/styledHeader";
-import light from "../styles/themes/light";
-import { useTheme } from "styled-components";
 
-export const Header = ({ children, toggleTheme }) => {
-  const theme = useTheme(light);
-
-  const getCurrentDate = () => {
-    const currentDate = new Date();
-    const options = { year: "numeric", month: "long", day: "numeric" };
-    return currentDate.toLocaleDateString(undefined, options);
-  };
-
-  const getCurrentTime = () => {
-    const currentTime = new Date();
-    const options = { hour: "numeric", minute: "numeric", second: "numeric" };
-    return currentTime.toLocaleTimeString(undefined, options);
-  };
+export const Header = ({ children }) => {
   return (
-    <>
-      <StyledHeader>
-        <a
-          href="https://www.facebook.com/profile.php?id=61555954481148"
-          target="_blank"
-        >
-          <img src={logo} alt="Logotipo da Liga Hortolandense" />
-        </a>
-        <div>
-          <h1>LIGA HORTOLANDENSE</h1>
-          <h1>FUTEBOL AMADOR</h1>
-          {children}
+    <StyledHeader>
+      <div className="brand">
+        <div className="logo">
+          <span className="word">BOLEIROS</span>
+          <span className="num">3</span>
+          <GiSoccerBall className="ball" />
         </div>
-        <section>
-          <h2>{getCurrentDate()}</h2>
-          <p>{getCurrentTime()}</p>
-          <Switch
-            onChange={toggleTheme}
-            checked={theme === light}
-            height={15}
-            checkedIcon={false}
-            offColor={theme.colors.secondary}
-            onColor={theme.colors.secondary}
-            handDiameter={15}
-          />
-          <p>by bigode</p>
-        </section>
-      </StyledHeader>
-    </>
+        <span className="tagline">GERENCIADOR DE EQUIPE</span>
+      </div>
+      {children}
+    </StyledHeader>
   );
 };
